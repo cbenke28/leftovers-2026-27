@@ -21,6 +21,7 @@ public class BetterTeleOp extends OpMode {
     private boolean intakeOn = false;
     private boolean transferOn = false;
     private double shooterpower = 0.0;
+    private boolean fire = false;
 
     Servo pointer;
 
@@ -77,8 +78,10 @@ public class BetterTeleOp extends OpMode {
             targetHeading = 0.0;
         }
 
-        if (gamepad1.xWasPressed()) {intakeOn = !intakeOn;}
-        if (gamepad1.yWasPressed()) {transferOn = !transferOn;}
+        if (gamepad1.right_trigger_pressed) {fire = !fire}
+
+        //if (gamepad1.xWasPressed()) {intakeOn = !intakeOn;}
+        //if (gamepad1.yWasPressed()) {transferOn = !transferOn;}
 
 
         double currentX = follower.pose().x();
@@ -128,16 +131,26 @@ public class BetterTeleOp extends OpMode {
         else {transfer.setPower(0);}
 
 
-        if (gamepad1.leftTriggerWasPressed()) {
-            target -= 5;
-        } else if (gamepad1.rightTriggerWasPressed()) {
-            target += 5;
+//        if (gamepad1.leftTriggerWasPressed()) {
+//            target -= 5;
+//        } else if (gamepad1.rightTriggerWasPressed()) {
+//            target += 5;
+//        }
+//        if (gamepad1.leftBumperWasPressed()) {
+//            shooterpower -= 0.05;
+//        } else if (gamepad1.rightBumperWasPressed()) {
+//            shooterpower += 0.05;
+//        }
+
+        if (fire){
+
+            transferOn = true;
+            shooterpower = 0.3
+            target = 75;
         }
-        if (gamepad1.leftBumperWasPressed()) {
-            shooterpower -= 0.05;
-        } else if (gamepad1.rightBumperWasPressed()) {
-            shooterpower += 0.05;
-        }
+        else {shooterpower = 0.0}
+
+
         if (shooterpower > 1.0) {shooterpower = 1.0;}
         if (shooterpower < 0.0) {shooterpower = 0.0;}
 
